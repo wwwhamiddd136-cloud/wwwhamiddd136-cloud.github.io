@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="pol-version" content="os-v1">
+<meta name="pol-version" content="os-v2">
 <title>حميد العناية | HamidOS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -260,6 +260,7 @@ a{color:var(--accent)}
   <div id="logo" role="button" tabindex="0" aria-label="قائمة البداية">ح ع</div>
   <div id="tasks"></div>
   <div id="clockbox"><b id="clock">00:00</b><small id="date"></small></div>
+  <button id="motbtn" class="wbtn" style="width:34px;height:34px" aria-label="إيقاف الحركة" title="إيقاف الحركة">⏸</button>
 </nav>
 
 <script>
@@ -273,9 +274,19 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 (function(){
   const cv=document.getElementById('bg'), ctx=cv.getContext('2d');
   let W,H,dpr;
-  function size(){dpr=Math.min(devicePixelRatio||1,1.6);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+  const sky=document.createElement('canvas');
+  function size(){
+    dpr=Math.min(devicePixelRatio||1, isPhone?1.25:1.5);
+    W=innerWidth;H=innerHeight;
+    cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    sky.width=W*dpr;sky.height=H*dpr;
+    const sctx=sky.getContext('2d'); sctx.setTransform(dpr,0,0,dpr,0,0);
+    const g=sctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,'#0b1030'); g.addColorStop(.55,'#0a0d22'); g.addColorStop(1,'#05060f');
+    sctx.fillStyle=g; sctx.fillRect(0,0,W,H);
+  }
   size(); addEventListener('resize',size);
-  const NP = isPhone?7:13, NS = isPhone?30:80;
+  const NP = isPhone?5:13, NS = isPhone?20:80;
   // glass panes orbiting
   const panes=[];
   for(let i=0;i<NP;i++){
@@ -299,10 +310,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(!running||!window.__bgOn) return;
     const dt=Math.min(.05,(now-last)/1000); last=now; t+=dt;
     mx+=(tmx-mx)*.04; my+=(tmy-my)*.04;
-    // sky
-    const g=ctx.createLinearGradient(0,0,0,H);
-    g.addColorStop(0,'#0b1030'); g.addColorStop(.55,'#0a0d22'); g.addColorStop(1,'#05060f');
-    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    ctx.drawImage(sky,0,0,W,H);
     const cx=W/2+mx*22, cy=H*.42+my*16;
     // glow core
     const rg=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.max(W,H)*.5);
@@ -315,12 +323,14 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const sx=(s.x*W+mx*30*s.z+W)%W, sy=(s.y*H+my*20*s.z+H)%H;
       ctx.fillRect(sx,sy,s.z*1.8,s.z*1.8);
     }
-    // floor grid (subtle)
-    ctx.strokeStyle='rgba(140,160,255,.07)'; ctx.lineWidth=1;
-    const horizon=H*.78;
-    for(let i=0;i<10;i++){
-      const yy=horizon+Math.pow(i/9,1.8)*(H-horizon);
-      ctx.beginPath(); ctx.moveTo(0,yy); ctx.lineTo(W,yy); ctx.stroke();
+    // floor grid (subtle, desktop only)
+    if(!isPhone){
+      ctx.strokeStyle='rgba(140,160,255,.07)'; ctx.lineWidth=1;
+      const horizon=H*.78;
+      for(let i=0;i<10;i++){
+        const yy=horizon+Math.pow(i/9,1.8)*(H-horizon);
+        ctx.beginPath(); ctx.moveTo(0,yy); ctx.lineTo(W,yy); ctx.stroke();
+      }
     }
     // panes
     const sorted=panes.map(p=>{
@@ -670,6 +680,7 @@ function toggleStart(force){startEl.classList.toggle('open', force===undefined?u
 document.getElementById('logo').onclick=e=>{e.stopPropagation();toggleStart()};
 document.getElementById('logo').onkeydown=e=>{if(e.key==='Enter')toggleStart()};
 document.addEventListener('click',e=>{if(!e.target.closest('#startmenu')&&!e.target.closest('#logo'))toggleStart(false)});
+document.getElementById('motbtn').onclick=function(){window.__toggleBg(); this.textContent=window.__bgOn?'⏸':'▶'; this.setAttribute('aria-label',window.__bgOn?'إيقاف الحركة':'تشغيل الحركة')};
 
 /* ============ boot ============ */
 const boot=document.getElementById('boot');
