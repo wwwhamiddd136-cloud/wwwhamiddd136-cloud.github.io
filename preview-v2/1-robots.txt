@@ -1,0 +1,6 @@
+# robots.txt for https://wwwhamiddd136-cloud.github.io/
+User-agent: *
+Allow: /
+Disallow: /preview-v2/
+
+Sitemap: https://wwwhamiddd136-cloud.github.io/sitemap.xml
