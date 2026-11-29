@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>نموذج تجريبي: مساعد واتساب الآلي للمحلات</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --glass:rgba(255,255,255,.08);
+  --glass-border:rgba(255,255,255,.18);
+  --txt:#f4f6fb;
+  --muted:rgba(244,246,251,.65);
+  --wa-green:#075e54;
+  --wa-green2:#128c7e;
+  --wa-user:#dcf8c6;
+  --wa-bg:#e5ddd2;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:'Tajawal',system-ui,sans-serif;
+  color:var(--txt);
+  min-height:100vh;
+  background:linear-gradient(160deg,#0b1030 0%,#14214d 45%,#0d3b4a 100%);
+  overflow-x:hidden;
+}
+.blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.35;z-index:0;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
+.blob.b1{width:340px;height:340px;background:#3b6cff;top:-80px;right:-80px}
+.blob.b2{width:300px;height:300px;background:#12c2a5;bottom:-60px;left:-70px;animation-delay:-6s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(40px,30px) scale(1.12)}}
+.wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:28px 16px 60px}
+header{text-align:center;margin-bottom:22px}
+.badge{
+  display:inline-block;padding:6px 16px;border-radius:999px;font-size:.8rem;font-weight:700;
+  background:var(--glass);border:1px solid var(--glass-border);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  margin-bottom:12px;letter-spacing:.3px;
+}
+h1{font-size:clamp(1.5rem,4.5vw,2.3rem);font-weight:800;
+  background:linear-gradient(90deg,#fff,#a8e6ff 55%,#8affdf);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);margin-top:8px;font-size:.95rem;max-width:620px;margin-inline:auto;line-height:1.7}
+.switcher{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0 8px}
+.chip{
+  cursor:pointer;border:1px solid var(--glass-border);background:var(--glass);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  color:var(--txt);font-family:inherit;font-size:.95rem;font-weight:700;
+  padding:10px 18px;border-radius:16px;display:flex;align-items:center;gap:8px;
+  transition:transform .18s ease,background .18s ease,box-shadow .18s ease;
+}
+.chip:hover{transform:translateY(-2px)}
+.chip.active{background:rgba(255,255,255,.22);box-shadow:0 8px 24px rgba(0,0,0,.35);border-color:rgba(255,255,255,.4)}
+.chip .em{font-size:1.15rem}
+.layout{display:flex;gap:28px;align-items:flex-start;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.phone{
+  width:min(390px,100%);border-radius:34px;overflow:hidden;position:relative;
+  border:1px solid var(--glass-border);
+  background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  box-shadow:0 24px 60px rgba(0,0,0,.45);
+}
+.wa-header{
+  background:var(--wa-green);color:#fff;display:flex;align-items:center;gap:10px;
+  padding:12px 14px;
+}
+.avatar{
+  width:40px;height:40px;border-radius:50%;background:#fff;color:var(--wa-green);
+  display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:800;flex-shrink:0;
+}
+.wa-title{flex:1;min-width:0}
+.wa-name{font-weight:800;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wa-status{font-size:.72rem;opacity:.85;display:flex;align-items:center;gap:5px}
+.dot{width:7px;height:7px;border-radius:50%;background:#4be38a;display:inline-block}
+.wa-icons{display:flex;gap:14px;font-size:1rem;opacity:.9}
+.chat{
+  height:440px;overflow-y:auto;padding:14px 10px;display:flex;flex-direction:column;gap:8px;
+  background:var(--wa-bg);
+  background-image:radial-gradient(rgba(0,0,0,.05) 1px,transparent 1px);background-size:22px 22px;
+}
+.chat::-webkit-scrollbar{width:5px}
+.chat::-webkit-scrollbar-thumb{background:rgba(0,0,0,.2);border-radius:4px}
+.msg{
+  max-width:80%;padding:8px 11px;border-radius:12px;font-size:.9rem;line-height:1.65;
+  color:#111;position:relative;white-space:pre-line;word-wrap:break-word;
+  animation:pop .22s ease;
+}
+@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
+.msg.bot{align-self:flex-start;background:#fff;border-bottom-left-radius:3px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.msg.user{align-self:flex-end;background:var(--wa-user);border-bottom-right-radius:3px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.meta{display:block;text-align:left;font-size:.62rem;color:#8a8a8a;margin-top:3px}
+.meta .ticks{color:#34b7f1}
+.typing{align-self:flex-start;background:#fff;border-radius:12px;padding:10px 14px;display:none;gap:4px}
+.typing span{width:7px;height:7px;border-radius:50%;background:#9aa0a6;display:inline-block;animation:blink 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.2s}
+.typing span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+.chips-row{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:#f0ebe3;border-top:1px solid rgba(0,0,0,.06)}
+.qchip{
+  cursor:pointer;font-family:inherit;font-size:.78rem;font-weight:700;color:var(--wa-green2);
+  background:#fff;border:1px solid rgba(18,140,126,.4);border-radius:999px;padding:6px 12px;transition:background .15s;
+}
+.qchip:hover{background:#e7fff9}
+.inputbar{display:flex;gap:8px;padding:9px 10px;background:#f0ebe3;border-top:1px solid rgba(0,0,0,.06)}
+.inputbar input{
+  flex:1;border:none;outline:none;border-radius:999px;padding:11px 16px;font-family:inherit;
+  font-size:.92rem;background:#fff;color:#111;
+}
+.sendbtn{
+  width:44px;height:44px;border:none;border-radius:50%;background:var(--wa-green2);color:#fff;
+  font-size:1.15rem;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:transform .15s;
+}
+.sendbtn:active{transform:scale(.9)}
+.side{flex:1;min-width:280px;max-width:430px;display:flex;flex-direction:column;gap:14px}
+.card{
+  background:var(--glass);border:1px solid var(--glass-border);border-radius:20px;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  padding:18px 20px;box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+.card h2{font-size:1.05rem;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card p{color:var(--muted);font-size:.88rem;line-height:1.75}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.feat{
+  background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  padding:14px;text-align:center;transition:transform .18s;
+}
+.feat:hover{transform:translateY(-3px)}
+.feat .ic{font-size:1.5rem;display:block;margin-bottom:6px}
+.feat b{font-size:.85rem;display:block;margin-bottom:3px}
+.feat span{font-size:.72rem;color:var(--muted);line-height:1.5;display:block}
+.resetbtn{
+  cursor:pointer;border:1px solid var(--glass-border);background:rgba(255,255,255,.12);
+  color:var(--txt);font-family:inherit;font-weight:700;font-size:.88rem;
+  padding:11px;border-radius:14px;width:100%;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  transition:background .18s;
+}
+.resetbtn:hover{background:rgba(255,255,255,.22)}
+.note{
+  text-align:center;margin-top:26px;color:var(--muted);font-size:.78rem;line-height:1.8;
+}
+@media (max-width:520px){
+  .chat{height:390px}
+  .layout{gap:18px}
+}
+</style>
+</head>
+<body>
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="wrap">
+  <header>
+    <div class="badge">🤖 نموذج تجريبي — Demo</div>
+    <h1>مساعد واتساب الآلي للمحلات والعيادات</h1>
+    <p class="sub">جرّب بنفسك: اكتب أي رسالة في الدردشة كأنك زبون حقيقي، وسيرد عليك المساعد الآلي، ويسجّل الحجوزات، ويخبرك بالأسعار والعنوان. بدّل بين 3 أنواع من المحلات.</p>
+  </header>
+
+  <div class="switcher" id="switcher"></div>
+
+  <div class="layout">
+    <div class="phone">
+      <div class="wa-header">
+        <div class="avatar" id="avatar">☕</div>
+        <div class="wa-title">
+          <div class="wa-name" id="bizName">مقهى النخيل</div>
+          <div class="wa-status"><span class="dot"></span> متصل الآن — مساعد آلي</div>
+        </div>
+        <div class="wa-icons">📹 📞</div>
+      </div>
+      <div class="chat" id="chat"></div>
+      <div class="chips-row" id="chips"></div>
+      <div class="inputbar">
+        <input id="inp" type="text" placeholder="اكتب رسالة..." autocomplete="off">
+        <button class="sendbtn" id="sendBtn" aria-label="send">➤</button>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="card">
+        <h2>📌 كيف يعمل</h2>
+        <p id="howText">هذا نموذج محاكاة يوضح كيف سيكون المساعد الآلي في واتساب المحل الحقيقي: يرسل الزبون رسالة إلى رقم المحل، فيرد المساعد فورًا، على مدار الساعة، باللغة العربية.</p>
+      </div>
+      <div class="feats">
+        <div class="feat"><span class="ic">⚡</span><b>رد فوري 24/7</b><span>حتى في الليل وأيام العطل، لن يضيع أي زبون</span></div>
+        <div class="feat"><span class="ic">📅</span><b>حجوزات تلقائية</b><span>تُسجَّل مباشرة في Google Sheets الخاص بصاحب المحل</span></div>
+        <div class="feat"><span class="ic">🗣️</span><b>بالعربية والفرنسية</b><span>يفهم الأسئلة العادية والأرقام</span></div>
+        <div class="feat"><span class="ic">🙋</span><b>تحويل إلى موظف</b><span>عند الحاجة، يصل إشعار فوري إلى صاحب المحل</span></div>
+      </div>
+      <button class="resetbtn" id="resetBtn">🔄 إعادة التجربة من البداية</button>
+      <div class="card">
+        <h2>🧪 جرّب هذا السيناريو</h2>
+        <p>1. اكتب «السلام عليكم»<br>2. اختر «الأسعار / القائمة»<br>3. أتمم حجزًا كاملًا وشاهد التأكيد<br>4. اطلب «التحدث مع أحد الموظفين»</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="note">نموذج تجريبي بالمحاكاة في المتصفح — دون حسابات ودون خادم. النسخة الحقيقية تعمل مباشرة في واتساب المحل وترتبط بـ Google Sheets.</p>
+</div>
+
+<script>
+const BUSINESSES = {
+  cafe: {
+    name: "مقهى النخيل", emoji: "☕",
+    greet: "وعليكم السلام، أهلًا بك في مقهى النخيل ☕\nأنا المساعد الآلي للمقهى، كيف يمكنني مساعدتك؟",
+    menu: [
+      ["1", "🧾 القائمة والأسعار"],
+      ["2", "📅 حجز طاولة"],
+      ["3", "📍 العنوان وساعات العمل"],
+      ["4", "🙋 التحدث مع أحد الموظفين"]
+    ],
+    info: "📍 العنوان: زنقة الياسمين 12، قرب الجامع الكبير، فاس\n🕐 ساعات العمل: يوميًا من 7:00 صباحًا حتى 23:00\n🅿️ تتوفر أماكن لركن السيارات قريبًا",
+    prices: "🧾 قائمتنا:\n\n☕ قهوة — 12 درهمًا\n🥛 كابتشينو — 18 درهمًا\n🍵 شاي بالنعناع — 10 دراهم\n🥑 عصير أفوكا — 20 درهمًا\n🍊 عصير برتقال — 15 درهمًا\n🥐 كرواسون — 8 دراهم\n🍰 مسمن / حرشة — 7 دراهم\n\nهل تريد حجز طاولة؟ اكتب «حجز» 📅",
+    bookWhat: "طاولة",
+    peopleQ: "كم عدد الأشخاص؟ 👥",
+    peopleLabel: "العدد",
+    bookChip: "📅 حجز طاولة",
+    humanChip: "🙋 التحدث مع الموظفين",
+    human: "🙋 حسنًا، حوّلت طلبك إلى السيد يوسف من الموظفين. سيجيبك في أقرب وقت على هذا الواتساب.\n(في النسخة الحقيقية: يصل إشعار فوري إلى هاتف صاحب المقهى)",
+    fallbackHint: "اكتب: القائمة، حجز، عنوان، أو اختر رقمًا من القائمة 👇"
+  },
+  clinic: {
+    name: "عيادة الابتسامة لطب الأسنان", emoji: "🦷",
+    greet: "وعليكم السلام، أهلًا بك في عيادة الابتسامة لطب الأسنان 🦷\nأنا المساعد الآلي للعيادة، كيف يمكنني مساعدتك؟",
+    menu: [
+      ["1", "🦷 الخدمات والأسعار"],
+      ["2", "📅 حجز موعد"],
+      ["3", "📍 العنوان وساعات العمل"],
+      ["4", "🙋 التحدث مع السكرتيرة"]
+    ],
+    info: "📍 العنوان: شارع الحسن الثاني، إقامة الياسمين، الطابق الأول، فاس\n🕐 ساعات العمل: من الاثنين إلى السبت، 9:00 — 19:00\n❌ الأحد: مغلق\n🚨 حالة طارئة؟ اتصل بنا مباشرة على الهاتف",
+    prices: "🦷 خدماتنا وأسعارها:\n\n🪥 تنظيف الأسنان — 300 درهم\n🦷 حشوة — 400 درهم\n✨ تبييض الأسنان — 1500 درهم\n😁 تقويم — ابتداءً من 8000 درهم\n👨‍⚕️ استشارة — 100 درهم\n\nهل تريد حجز موعد؟ اكتب «موعد» 📅",
+    bookWhat: "موعد",
+    peopleQ: "لمن هذا الموعد؟ (اكتب اسم المريض) 👤",
+    peopleLabel: "المريض",
+    bookChip: "📅 حجز موعد",
+    humanChip: "🙋 التحدث مع السكرتيرة",
+    human: "🙋 حسنًا، حوّلت طلبك إلى السكرتيرة. ستجيبك في أقرب وقت على هذا الواتساب.\n(في النسخة الحقيقية: يصل إشعار فوري إلى هاتف العيادة)",
+    fallbackHint: "اكتب: الأسعار، موعد، عنوان، أو اختر رقمًا من القائمة 👇"
+  },
+  shop: {
+    name: "متجر زين للملابس", emoji: "👗",
+    greet: "وعليكم السلام، أهلًا بك في متجر زين 👗\nأنا المساعد الآلي للمتجر، كيف يمكنني مساعدتك؟",
+    menu: [
+      ["1", "🆕 جديد المتجر والأسعار"],
+      ["2", "🛍️ حجز سلعة"],
+      ["3", "📍 العنوان وساعات العمل"],
+      ["4", "🙋 التحدث مع البائعة"]
+    ],
+    info: "📍 العنوان: شارع محمد الخامس، رقم 45، فاس\n🕐 ساعات العمل: يوميًا 10:00 — 21:00\n🚚 التوصيل: فاس 20 درهمًا، والمدن الأخرى عبر أمدي (من 2 إلى 3 أيام)",
+    prices: "🆕 جديد هذا الأسبوع:\n\n👗 قفطان عصري — 450 درهمًا\n🧥 جلباب رجالي — 280 درهمًا\n👖 طقم رياضي — 190 درهمًا\n🧣 حجاب صوف — 60 درهمًا\n👜 حقيبة جلد طبيعي — 220 درهمًا\n\nهل تريد حجز سلعة؟ اكتب «حجز» 🛍️",
+    bookWhat: "سلعة",
+    peopleQ: "ما السلعة والمقاس الذي تريده؟ (مثال: قفطان، مقاس M) 🛍️",
+    peopleLabel: "السلعة",
+    bookChip: "🛍️ حجز سلعة",
+    humanChip: "🙋 التحدث مع البائعة",
+    human: "🙋 حسنًا، حوّلت طلبك إلى البائعة. ستجيبك في أقرب وقت على هذا الواتساب.\n(في النسخة الحقيقية: يصل إشعار فوري إلى هاتف المتجر)",
+    fallbackHint: "اكتب: الأسعار، حجز، عنوان، أو اختر رقمًا من القائمة 👇"
+  }
+};
+
+const DAY_OPTS = ["اليوم", "غدًا", "بعد غد"];
+const TIME_OPTS = ["الصباح (9:00-12:00)", "بعد الظهر (14:00-17:00)", "المساء (18:00-21:00)"];
+
+const chat = document.getElementById('chat');
+const inp = document.getElementById('inp');
+const chipsBox = document.getElementById('chips');
+const switcher = document.getElementById('switcher');
+
+let bizKey = 'cafe';
+let biz = BUSINESSES[bizKey];
+let state = {flow: null, step: 0, data: {}};
+
+function nowTime(){
+  const d = new Date();
+  return d.getHours().toString().padStart(2,'0') + ':' + d.getMinutes().toString().padStart(2,'0');
+}
+function addMsg(text, who){
+  const m = document.createElement('div');
+  m.className = 'msg ' + who;
+  m.textContent = text;
+  const meta = document.createElement('span');
+  meta.className = 'meta';
+  meta.textContent = nowTime();
+  if (who === 'user') {
+    const t = document.createElement('span');
+    t.className = 'ticks'; t.textContent = ' ✓✓';
+    meta.appendChild(t);
+  }
+  m.appendChild(meta);
+  chat.appendChild(m);
+  chat.scrollTop = chat.scrollHeight;
+}
+let typingEl = null;
+function showTyping(){
+  if (!typingEl){
+    typingEl = document.createElement('div');
+    typingEl.className = 'typing';
+    typingEl.innerHTML = '<span></span><span></span><span></span>';
+  }
+  typingEl.style.display = 'flex';
+  chat.appendChild(typingEl);
+  chat.scrollTop = chat.scrollHeight;
+}
+function hideTyping(){ if (typingEl) typingEl.style.display = 'none'; }
+
+function botReply(texts, chips, delay){
+  delay = delay || 700 + Math.random()*600;
+  showTyping();
+  setTimeout(() => {
+    hideTyping();
+    const arr = Array.isArray(texts) ? texts : [texts];
+    let i = 0;
+    (function next(){
+      if (i < arr.length){
+        addMsg(arr[i], 'bot');
+        i++;
+        if (i < arr.length){ showTyping(); setTimeout(() => { hideTyping(); next(); }, 750); }
+        else if (chips) setChips(chips);
+      }
+    })();
+    if (arr.length === 1 && chips) setChips(chips);
+  }, delay);
+}
+
+function menuText(){
+  return biz.greet + "\n\n" + biz.menu.map(m => m[0] + "️⃣ " + m[1]).join("\n");
+}
+function menuChips(){ return biz.menu.map(m => m[1]); }
+
+function setChips(list){
+  chipsBox.innerHTML = '';
+  (list || []).forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'qchip';
+    b.textContent = c;
+    b.onclick = () => send(c);
+    chipsBox.appendChild(b);
+  });
+}
+
+function buildSwitcher(){
+  Object.keys(BUSINESSES).forEach(k => {
+    const b = BUSINESSES[k];
+    const btn = document.createElement('button');
+    btn.className = 'chip' + (k === bizKey ? ' active' : '');
+    btn.innerHTML = '<span class="em">' + b.emoji + '</span>' + b.name;
+    btn.onclick = () => { bizKey = k; startDemo(); };
+    switcher.appendChild(btn);
+  });
+}
+
+function startDemo(){
+  biz = BUSINESSES[bizKey];
+  state = {flow: null, step: 0, data: {}};
+  document.getElementById('bizName').textContent = biz.name;
+  document.getElementById('avatar').textContent = biz.emoji;
+  chat.innerHTML = '';
+  Array.from(switcher.children).forEach((el, i) => {
+    el.classList.toggle('active', Object.keys(BUSINESSES)[i] === bizKey);
+  });
+  setChips([]);
+  botReply(menuText(), menuChips(), 500);
+}
+
+function startBooking(){
+  state = {flow: 'book', step: 1, data: {}};
+  botReply("📅 لنُتمّ معًا حجز " + biz.bookWhat + ".\n\nما اسمك؟ ✍️", []);
+}
+
+function handleBooking(text){
+  if (state.step === 1){
+    state.data.name = text;
+    state.step = 2;
+    botReply("أهلًا " + text + " 🌟\nأي يوم تفضّل؟", DAY_OPTS);
+  } else if (state.step === 2){
+    state.data.day = text;
+    state.step = 3;
+    botReply("حسنًا، " + text + ". في أي وقت تقريبًا؟ ⏰", TIME_OPTS);
+  } else if (state.step === 3){
+    state.data.time = text;
+    state.step = 4;
+    botReply(biz.peopleQ, []);
+  } else if (state.step === 4){
+    state.data.who = text;
+    state.step = 5;
+    const s = "📋 تأكيد الحجز:\n\n👤 الاسم: " + state.data.name +
+      "\n📅 اليوم: " + state.data.day +
+      "\n⏰ الوقت: " + state.data.time +
+      "\n📝 " + biz.peopleLabel + ": " + state.data.who +
+      "\n\n✅ اكتب «نعم» للتأكيد، أو «إلغاء» للإلغاء";
+    botReply(s, ["✅ نعم، أكّد", "❌ إلغاء"]);
+  } else if (state.step === 5){
+    if (/نعم|أكد|اكد|أكّد|ok|حسنا|صحيح/i.test(text)){
+      const code = Math.random().toString(36).substring(2,7).toUpperCase();
+      state = {flow: null, step: 0, data: {}};
+      botReply([
+        "✅ تم تأكيد حجزك! رقم الحجز: " + code,
+        "📊 (في النسخة الحقيقية: يُسجَّل هذا الحجز فورًا في Google Sheets الخاص بالمحل، ويصل إشعار إلى صاحب المحل بالاسم والوقت)",
+        "هل تحتاج شيئًا آخر؟ 😊"
+      ], menuChips(), 800);
+    } else {
+      state = {flow: null, step: 0, data: {}};
+      botReply("❌ تم إلغاء الحجز. إذا غيّرت رأيك، اكتب «حجز» لنبدأ من جديد.", menuChips());
+    }
+  }
+}
+
+function matchIntent(t){
+  const x = t.trim();
+  if (/^(1|١)$/.test(x) || /ثمن|أثمنة|أسعار|اسعار|مينو|قائمة|قائمه|كاتالو|جديد|خدمات|بري/.test(x)) return 'prices';
+  if (/^(2|٢)$/.test(x) || /حجز|موعد|رندي|روندو|طاولة|سلعة/.test(x)) return 'book';
+  if (/^(3|٣)$/.test(x) || /عنوان|مكان|فين|أين|اين|ساعات|وقت|مفتوح|مغلق|حليتو|توصيل/.test(x)) return 'info';
+  if (/^(4|٤)$/.test(x) || /إنسان|انسان|موظف|طاقم|سكرتير|بائعة|مكالمة|هاتف|تيليفون|واحد/.test(x)) return 'human';
+  if (/سلام|صباح|مساء|مرحبا|مرحبًا|أهلا|اهلا|salut|bonjour|salam|hi|hello/i.test(x)) return 'greet';
+  if (/شكر|merci|تبارك/.test(x)) return 'thanks';
+  return null;
+}
+
+function respond(text){
+  if (state.flow === 'book'){ handleBooking(text); return; }
+  const intent = matchIntent(text);
+  switch(intent){
+    case 'prices': botReply(biz.prices, [biz.bookChip, "📍 العنوان", biz.humanChip]); break;
+    case 'book': startBooking(); break;
+    case 'info': botReply(biz.info, menuChips()); break;
+    case 'human': botReply(biz.human, menuChips(), 900); break;
+    case 'greet': botReply(menuText(), menuChips()); break;
+    case 'thanks': botReply("عفوًا 🌟 في انتظارك! هل تحتاج شيئًا آخر؟", menuChips()); break;
+    default:
+      botReply("عذرًا، لم أفهم جيدًا 🤔\n" + biz.fallbackHint, menuChips());
+  }
+}
+
+function send(preset){
+  const text = (typeof preset === 'string') ? preset : inp.value.trim();
+  if (!text) return;
+  inp.value = '';
+  addMsg(text, 'user');
+  respond(text);
+}
+
+document.getElementById('sendBtn').onclick = () => send();
+inp.addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
+document.getElementById('resetBtn').onclick = startDemo;
+
+buildSwitcher();
+startDemo();
+</script>
+</body>
+</html>
