@@ -1,0 +1,8 @@
+# Hamid Laanaya
+> Personal CV site of Hamid Laanaya, law student at FSJP Fes, Morocco: projects, Moroccan law news and study tools (Arabic).
+
+- [Home](https://wwwhamiddd136-cloud.github.io/)
+- [Law news](https://wwwhamiddd136-cloud.github.io/law-news/)
+- [Codes](https://wwwhamiddd136-cloud.github.io/codes/)
+- [Projects: ReelForge](https://wwwhamiddd136-cloud.github.io/projects/reelforge/)
+- [Resources](https://wwwhamiddd136-cloud.github.io/resources/)
