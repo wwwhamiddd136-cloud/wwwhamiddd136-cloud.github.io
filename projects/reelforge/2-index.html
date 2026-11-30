@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ReelForge | مشروع حميد العناية</title>
+<meta name="description" content="ReelForge: موقع لتوليد فيديوهات قصيرة بالذكاء الاصطناعي مع دعم أصوات عربية. مشروع شخصي لحميد العناية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --glass: rgba(255,255,255,.08);
+  --glass2: rgba(255,255,255,.14);
+  --stroke: rgba(255,255,255,.22);
+  --stroke2: rgba(255,255,255,.4);
+  --txt: #f4f6ff;
+  --dim: rgba(244,246,255,.62);
+  --accent: #cfe4ff;
+  --r: 18px;
+}
+html,body{height:100%; margin:0}
+body{font-family:'Tajawal',system-ui,'Segoe UI',Tahoma,sans-serif; background:#070a18; color:var(--txt);
+  min-height:100vh; padding:90px 14px 40px; box-sizing:border-box}
+a{color:var(--accent)} .muted{color:var(--dim)} h3.sec{margin:18px 0 8px; font-size:15px; font-weight:700}
+/* ---------- top site nav (glass, matches main site) ---------- */
+#topbar{position:fixed; top:10px; left:50%; transform:translateX(-50%); z-index:950;
+  display:flex; align-items:center; gap:4px; padding:6px 10px; border-radius:999px; max-width:96vw;
+  background:linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.05));
+  border:1px solid var(--stroke2);
+  box-shadow:0 14px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.3);
+  backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px); overflow:hidden}
+#topbar::after{content:""; position:absolute; top:0; bottom:0; width:26%; left:-30%; pointer-events:none;
+  background:linear-gradient(105deg, transparent, rgba(255,255,255,.14), transparent);
+  transform:skewX(-18deg); animation:sweep 5s ease-in-out infinite}
+#topbar a.tb-logo{display:grid; place-items:center; width:32px; height:32px; border-radius:10px; flex:none;
+  font-weight:800; font-size:13px; color:#fff; text-decoration:none;
+  background:linear-gradient(140deg, rgba(255,255,255,.3), rgba(255,255,255,.08));
+  border:1px solid var(--stroke2)}
+#topbar a.tb-link{padding:7px 13px; border-radius:999px; color:var(--txt); text-decoration:none;
+  font-size:13px; font-weight:500; white-space:nowrap; transition:.2s; border:1px solid transparent}
+#topbar a.tb-link:hover{background:var(--glass2); border-color:var(--stroke)}
+#topbar a.tb-link.here{background:rgba(255,255,255,.22); border-color:var(--stroke2); font-weight:700}
+#topbar .tb-more{position:relative}
+#tb-menu{position:fixed; top:56px; left:50%; transform:translateX(-50%); width:min(230px,90vw); padding:8px; border-radius:16px; z-index:960;
+  display:none; flex-direction:column; gap:2px;
+  background:linear-gradient(160deg, rgba(36,42,72,.95), rgba(14,18,38,.95));
+  border:1px solid var(--stroke2); box-shadow:0 20px 50px rgba(0,0,0,.55);
+  backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px)}
+#tb-menu.open{display:flex}
+#tb-menu a{padding:9px 13px; border-radius:11px; color:var(--txt); text-decoration:none; font-size:13px; transition:.15s}
+#tb-menu a:hover{background:rgba(255,255,255,.12)}
+#tb-menu a.tb-m-only{display:none}
+@media(max-width:640px){
+  #topbar{top:6px; padding:5px 8px; max-width:94vw;
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px)}
+  #topbar::after{display:none}
+  #topbar a.tb-link{padding:6px 10px; font-size:12px}
+  #topbar .tb-hide-m{display:none}
+  #tb-menu a.tb-m-only{display:block}
+  #tb-menu{top:50px}
+  #tb-menu{backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px)}
+  .win{backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px)}
+  .titlebar::after{display:none}
+  #taskbar{backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px)}
+  #startmenu{backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px)}
+}
+/* ---------- revision planner ---------- */
+.rp-count{display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:14px;
+  background:var(--glass2); border:1px solid var(--stroke); margin-bottom:4px}
+.rp-num{font-size:32px; font-weight:800; line-height:1; color:var(--accent)}
+.rp-lbl{font-size:13px; color:var(--dim)}
+.rp-addrow, .rp-subrow{display:flex; gap:7px; margin:7px 0; align-items:center}
+.rp-addrow input[type=text], .rp-subrow input[type=text]{flex:1; min-width:0; padding:8px 11px; border-radius:10px;
+  background:rgba(255,255,255,.07); border:1px solid var(--stroke); color:var(--txt); font:inherit; font-size:13px}
+.rp-addrow input[type=date], .rp-subrow input[type=date]{padding:7px 9px; border-radius:10px;
+  background:rgba(255,255,255,.07); border:1px solid var(--stroke); color:var(--txt); font:inherit; font-size:12.5px; color-scheme:dark}
+.rp-subrow .wbtn{width:30px; height:30px}
+.rp-actions{display:flex; align-items:center; gap:10px; margin:10px 0 2px}
+.btn{padding:8px 14px; border-radius:11px; border:1px solid var(--stroke); cursor:pointer;
+  background:rgba(255,255,255,.09); color:var(--txt); font:inherit; font-size:13px; font-weight:600; transition:.15s}
+.btn:hover{background:rgba(255,255,255,.18)}
+.btn.primary{background:rgba(93,255,157,.18); border-color:rgba(93,255,157,.4); color:#c9ffe2}
+.btn.primary:hover{background:rgba(93,255,157,.28)}
+.rp-prog{font-size:12.5px; color:var(--dim)}
+.rp-days{display:flex; flex-direction:column; gap:8px}
+.rp-day{padding:10px 12px; border-radius:13px; background:var(--glass2); border:1px solid var(--stroke)}
+.rp-day.today{border-color:var(--accent); box-shadow:0 0 0 1px var(--accent)}
+.rp-day.rest{opacity:.85; border-style:dashed}
+.rp-day.past{opacity:.55}
+.rp-dhead{font-size:13px; font-weight:700; margin-bottom:6px}
+.rp-item{display:flex; align-items:center; gap:9px; padding:5px 2px; font-size:13.5px; cursor:pointer}
+.rp-item input{width:17px; height:17px; accent-color:var(--accent); flex:none}
+.rp-item.exam{font-weight:700; color:#ffd9a8}
+/* start menu */
+#startmenu{position:fixed; bottom:64px; left:50%; transform:translateX(-50%) translateY(16px); z-index:899;
+  width:min(340px,92vw); padding:14px; border-radius:20px; opacity:0; visibility:hidden; transition:.28s;
+  background:linear-gradient(160deg, rgba(36,42,72,.9), rgba(14,18,38,.92));
+  border:1px solid var(--stroke2); box-shadow:0 24px 70px rgba(0,0,0,.6);
+  backdrop-filter:blur(26px); -webkit-backdrop-filter:blur(26px)}
+#startmenu.open{opacity:1; visibility:visible; transform:translateX(-50%) translateY(0)}
+#startmenu h4{margin:2px 6px 10px; font-size:13px; color:var(--dim); font-weight:500}
+#startmenu .sm-item{display:flex; align-items:center; gap:11px; width:100%; padding:10px 12px; border-radius:13px;
+  border:none; background:none; color:var(--txt); font-family:inherit; font-size:14px; cursor:pointer; text-align:right; transition:.2s}
+#startmenu .sm-item:hover{background:rgba(255,255,255,.12)}
+#startmenu .sm-item svg{width:17px; height:17px; stroke:#fff; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+/* phone layout */
+@media(max-width:640px){
+  #desktop{flex-direction:row; flex-wrap:wrap; align-content:flex-start; padding:16px; gap:4px}
+  .dicon{width:78px; padding:9px 4px}
+  .dicon .glyph{width:46px; height:46px}
+  .win{inset:56px 0 66px 0 !important; width:100% !important; height:auto !important; max-width:none; max-height:none;
+    border-radius:0; border-left:none; border-right:none}
+  .win.maxed{inset:56px 0 66px 0 !important}
+  .resizer{display:none}
+  .titlebar{cursor:default}
+  .pomo .digits{font-size:52px}
+  #taskbar{bottom:8px; padding:6px 9px; gap:5px}
+  .boot-card{padding:34px 26px; margin:0 18px}
+}
+
+#wrap{max-width:640px; margin:0 auto; padding:20px 16px; border-radius:22px;
+  background:linear-gradient(150deg, rgba(30,36,64,.72), rgba(14,18,38,.78));
+  border:1px solid var(--stroke); box-shadow:0 24px 70px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.18);
+  backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px)}
+#wrap h1{font-size:20px; margin:0 0 4px}
+#wrap .sub{font-size:13px; color:var(--dim); margin:0 0 10px}
+
+.pj-badge{display:inline-block;font-size:11.5px;letter-spacing:1.5px;color:#9af0c3;border:1px solid var(--stroke);border-radius:999px;padding:4px 12px;margin-bottom:10px;background:var(--glass)}
+.pj-card{background:var(--glass);border:1px solid var(--stroke);border-radius:18px;padding:14px 16px;margin:10px 0;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.pj-card h3{margin:0 0 4px;font-size:15px;color:#fff}
+.pj-card p{margin:0;font-size:13.5px;color:var(--dim);line-height:1.8}
+.pj-back{display:inline-block;margin-top:14px;font-size:13.5px;color:#9af0c3;text-decoration:none;border:1px solid var(--stroke);border-radius:999px;padding:8px 18px;background:var(--glass)}
+.pj-back:active{transform:scale(.97)}
+</style>
+
+</head>
+<body>
+<nav id="topbar" aria-label="التنقل الرئيسي">
+  <a class="tb-logo" href="/" aria-label="الصفحة الرئيسية">ح ع</a>
+  <a class="tb-link" href="/">الرئيسية</a>
+  <a class="tb-link" href="/codes/">القوانين</a>
+  <a class="tb-link tb-hide-m" href="/law-news/">مستجدات القانون</a>
+  <span class="tb-more">
+    <a class="tb-link" href="#" id="tb-more-btn" aria-haspopup="true" aria-expanded="false">الأقسام ▾</a>
+  </span>
+  <a class="tb-link tb-hide-m" href="/os/">النظام</a>
+</nav>
+
+<span class="tb-menu" id="tb-menu">
+      <a class="tb-m-only" href="/law-news/">مستجدات القانون</a>
+      <a href="/article-of-the-day/">مادة اليوم</a>
+      <a href="/legal-summaries/">ملخصات قانونية</a>
+      <a href="/self-quiz/">اختبر نفسك</a>
+      <a href="/legal-careers/">المهن القانونية</a>
+      <a href="/exam-calendar/">رزنامة الامتحانات</a>
+      <a href="/resources/">موارد مجانية</a>
+      <a href="/apps/">التطبيقات</a>
+      <a href="/planner/">خطة المراجعة</a>
+    </span>
+
+
+<main id="wrap">
+  <span class="pj-badge" dir="ltr">AI VIDEO PROJECT</span>
+  <h1 dir="ltr">ReelForge</h1>
+  <p class="sub">موقع لتوليد فيديوهات قصيرة بالذكاء الاصطناعي، مع دعم أصوات عربية.</p>
+  <div class="pj-card"><h3>توليد فيديوهات قصيرة</h3><p>ينشئ فيديوهات قصيرة جاهزة للنشر على المنصات، اعتمادا على أدوات الذكاء الاصطناعي.</p></div><div class="pj-card"><h3>دعم أصوات عربية</h3><p>يدعم توليد أصوات عربية للتعليق الصوتي داخل الفيديوهات.</p></div><div class="pj-card"><h3>مشروع قيد العمل</h3><p>مشروع شخصي أعمل على تطويره حاليا، وبنيته بمساعدة أدوات الذكاء الاصطناعي.</p></div>
+  <a class="pj-back" href="/#work">→ العودة إلى مشاريعي</a>
+</main>
+<script>
+const tbMenu=document.getElementById('tb-menu');
+document.getElementById('tb-more-btn').onclick=e=>{e.preventDefault();e.stopPropagation();const o=tbMenu.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)};
+document.addEventListener('click',e=>{if(!e.target.closest('.tb-more')&&!e.target.closest('#tb-menu'))tbMenu.classList.remove('open')});
+</script>
+<script src="/shell.js" defer></script>
+</body>
+</html>
